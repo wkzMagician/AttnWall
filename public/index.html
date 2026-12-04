@@ -11,6 +11,15 @@
   <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/workspace.css"><title>AttnWall</title>
 </head>
 <body>
+  <section id="startup" class="login-page" aria-live="polite">
+    <div class="login-panel">
+      <h1>AttnWall</h1>
+      <p id="startup-status">正在启动应用…</p>
+      <p class="muted">如果一直停留在此页面，请检查手机网络和服务器是否运行，然后重试。</p>
+      <form action="/" method="get"><button class="primary full" type="submit">重新加载</button></form>
+      <noscript><p class="error">请在浏览器中启用 JavaScript。</p></noscript>
+    </div>
+  </section>
   <section id="login" class="login-page hidden">
     <div class="login-panel">
       <div class="brand-symbol large"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7v6c0 4-8 8-8 8s-8-4-8-8V7z M8 12l3 3 5-6"/></svg></div><h1>AttnWall</h1>
@@ -76,6 +85,6 @@
   </div><div class="dialog-buttons"><button class="outline" type="button" id="add-source-cancel">取消</button></div></dialog>
   <dialog id="codex-create-dialog" aria-labelledby="codex-create-title"><form id="codex-create-form"><h2 id="codex-create-title">新建 Codex 会话</h2><label for="codex-create-name">名称</label><input id="codex-create-name" value="新会话" data-i18n-value="新会话" maxlength="160" required><label for="codex-create-host">Connector 主机</label><input id="codex-create-host" value="local" maxlength="60" pattern="[a-zA-Z0-9._-]{1,60}" required><label for="codex-create-cwd">工作目录（可选）</label><input id="codex-create-cwd" maxlength="2048"><p id="codex-create-status" class="muted" role="status"></p><div class="dialog-buttons"><button id="codex-create-cancel" class="outline" type="button">取消</button><button class="primary" type="submit">创建</button></div></form></dialog>
   <dialog id="attach-dialog" aria-labelledby="attach-title"><form id="attach-form"><h2 id="attach-title">DeepSeek DSH</h2><label for="new-dsh-host">Connector 主机</label><input id="new-dsh-host" value="local" required maxlength="60"><label for="new-dsh-id">Session ID（留空新建）</label><input id="new-dsh-id" maxlength="250"><label for="new-dsh-title">名称</label><input id="new-dsh-title" placeholder="DSH 会话" maxlength="160"><div class="dialog-buttons"><button id="attach-cancel" class="outline" type="button">取消</button><button class="primary" type="submit">连接</button></div></form></dialog>
-  <script type="module" src="/app.js"></script>
+  <script src="/startup.js"></script>
 </body>
 </html>

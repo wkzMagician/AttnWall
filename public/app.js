@@ -1,6 +1,7 @@
 import {createBadgeSynchronizer} from './app-badge.js';
 import {i18n} from './i18n.js';
 import './remote-receipts.js';
+window.AttnWallStartup?.connecting();
 const $=(id)=>document.getElementById(id);
 const state={sessions:[],inbox:[],unreadCount:0,settings:{},selected:null,view:'inbox',historyData:null,historyRequested:new Set(),instantOverride:new Map(),pushDevices:[],pushReport:null,nextBatchAt:null,queuedNormal:0,pushSubscribed:false,refreshing:false,sendingReply:false};
 let localeSynced=false;
@@ -23,10 +24,11 @@ async function api(method,path,data){
 }
 function showLogin(){
   authenticationRequired=true;
+  $('startup').classList.add('hidden');
   $('login').classList.remove('hidden');$('application').classList.add('hidden');
   if(sse){sse.close();sse=null;}
 }
-function showApplication(){authenticationRequired=false;$('login').classList.add('hidden');$('application').classList.remove('hidden');}
+function showApplication(){authenticationRequired=false;$('startup').classList.add('hidden');$('login').classList.add('hidden');$('application').classList.remove('hidden');}
 function setConnected(ok){$('connection-label').textContent=ok?'':'连接中断';$('connection-label').classList.toggle('hidden',ok);}
 function dndNow(cfg){
   if(!cfg.dndEnabled||cfg.dndStart===cfg.dndEnd)return false;
